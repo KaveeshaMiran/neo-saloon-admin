@@ -19,24 +19,16 @@ export default function Home() {
   const [password, setPassword] = useState("")
 
   async function handleLogin() {
-
-    // const response = await axios.post("http://localhost:3000/api/auth",
-    //     {
-    //       email : email,
-    //       password : password
-    //     }
-    //   )
-
-    const response = await api.post("/api/auth",
-      {
+    try {
+      await api.post("/api/auth", {
         email: email,
-        password: password
-      }
+        password: password,
+      });
 
-    )
-
-    window.location.href = "/dashboard"
-
+      window.location.href = "/dashboard";
+    } catch {
+      // Error toast is already handled by the api response interceptor
+    }
   }
   return (
     <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">
