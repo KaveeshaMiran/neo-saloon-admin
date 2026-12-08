@@ -45,12 +45,53 @@ export default function Home() {
 
   }
   return (
-    <div className="w-[750px] h-[750px]">
-      <input className="border" />
-      <Input />
-      <Button className="bg-red-600 dark:bg-yellow-300 text-yellow-300 dark:text-red-600">Click Me</Button>
-      <Button>Click me</Button>
-      <ModeToggle />
-    </div>
-  );
+    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+      <Card className="w-[400px]">
+        <CardContent className="flex flex-col gap-6">
+          <div className="grid gap-2">
+            <Label htmlFor="email-spacing">Email</Label>
+            <Input
+              id="email-spacing"
+              type="email"
+              placeholder="m@example.com"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <div className="flex items-center">
+              <Label htmlFor="password-spacing">Password</Label>
+              <a
+                href="#"
+                className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+              >
+                Forgot your password?
+              </a>
+            </div>
+            <Input
+              id="password-spacing"
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+        </CardContent>
+
+        <CardFooter className="flex-col gap-2">
+          <Button type="submit" className="w-full"
+            onClick={handleLogin}
+          >
+
+          </Button>
+          <div className="w-[750px] h-[750px]">
+            <input className="border" />
+            <Input />
+            <Button className="bg-red-600 dark:bg-yellow-300 text-yellow-300 dark:text-red-600">Click Me</Button>
+            <Button>Click me</Button>
+            <ModeToggle />
+          </div>
+          );
 }
