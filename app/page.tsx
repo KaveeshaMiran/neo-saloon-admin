@@ -27,7 +27,6 @@ export default function Home() {
     //     }
     //   )
 
-
     const response = await api.post("/api/auth",
       {
         email: email,
@@ -37,11 +36,6 @@ export default function Home() {
     )
 
     window.location.href = "/dashboard"
-
-
-
-
-
 
   }
   return (
@@ -85,13 +79,10 @@ export default function Home() {
             onClick={handleLogin}
           >
 
+            Login
           </Button>
-          <div className="w-[750px] h-[750px]">
-            <input className="border" />
-            <Input />
-            <Button className="bg-red-600 dark:bg-yellow-300 text-yellow-300 dark:text-red-600">Click Me</Button>
-            <Button>Click me</Button>
-            <ModeToggle />
-          </div>
-          );
+        </CardFooter>
+      </Card>
+    </div>
+  );
 }
