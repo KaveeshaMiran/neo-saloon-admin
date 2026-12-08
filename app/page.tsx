@@ -14,6 +14,36 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 
 export default function Home() {
+
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+
+  async function handleLogin() {
+
+    // const response = await axios.post("http://localhost:3000/api/auth",
+    //     {
+    //       email : email,
+    //       password : password
+    //     }
+    //   )
+
+
+    const response = await api.post("/api/auth",
+      {
+        email: email,
+        password: password
+      }
+
+    )
+
+    window.location.href = "/dashboard"
+
+
+
+
+
+
+  }
   return (
     <div className="w-[750px] h-[750px]">
       <input className="border" />
