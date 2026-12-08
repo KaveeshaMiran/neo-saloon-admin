@@ -1,9 +1,17 @@
 
-import ProductCard from "@/components/productCard";
+"use client"
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { ModeToggle } from "@/components/ui/theme-switch";
-import Image from "next/image";
+import { Label } from "@/components/ui/label";
+import api from "@/lib/api";
+import axios from "axios";
+import { useState } from "react";
+import toast from "react-hot-toast";
 
 export default function Home() {
   return (
