@@ -20,12 +20,18 @@ export default function Home() {
 
   async function handleLogin() {
     try {
-      await api.post("/api/auth", {
+      const response = await api.post("/api/auth", {
         email: email,
         password: password,
       });
 
-      window.location.href = "/dashboard";
+      if (response.data.role === "ADMIN") {
+        window.location.href = "/dashboard"
+      } else {
+
+        toast.error("You are not authorized to access this page")
+
+      }
     } catch {
       // Error toast is already handled by the api response interceptor
     }
