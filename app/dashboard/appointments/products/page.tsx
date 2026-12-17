@@ -155,7 +155,27 @@ export default function ProductsPage() {
                         </>
                     ))}
                     <PaginationItem>
-                        <PaginationNext href="#" />
+                        <PaginationNext
+                            href={pageHref(
+                                Math.min(pagination.totalPages, currentPage + 1),
+                            )}
+                            aria-disabled={
+                                pagination.totalPages === 0 ||
+                                currentPage >= pagination.totalPages
+                            }
+                            tabIndex={
+                                pagination.totalPages === 0 ||
+                                    currentPage >= pagination.totalPages
+                                    ? -1
+                                    : undefined
+                            }
+                            className={
+                                pagination.totalPages === 0 ||
+                                    currentPage >= pagination.totalPages
+                                    ? "pointer-events-none opacity-50"
+                                    : undefined
+                            }
+                        />
                     </PaginationItem>
                 </PaginationContent>
             </Pagination>
