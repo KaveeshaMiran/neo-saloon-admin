@@ -35,28 +35,98 @@ export default function ProductsPage() {
             totalPages: 0
         }
     )
-    export default function ProductsPage() {
+    console.log(parameters.get("pageSize"))
+    console.log(parameters.get("pageNumber"))
 
-        return (
-            <div className="w-full  h-full">
-                {
-                    products.map(
+    useEffect(() => {
+        api
+            .get("/api/products", {
+                params: {
+                    pageNumber: parameters.get("pageNumber") || 1,
+                    pageSize: parameters.get("pageSize") || 10,
+                },
+            })
+            .then((res) => {
+                setProducts(res.data.products);
+                console.log(res.data.pagination);
+            });
+    }, []);
 
-                        (item) => {
-
-                            return (
-                                <div key={item.id}>
-                                    <h1>{item.name}</h1>
-                                    <p>{item.description}</p>
-                                    <p>Price: {item.price}</p>
-                                </div>
-                            )
-
-
-                        }
-
-                    )
-                }
-            </div>
-        )
-    }
+    return (
+        <div className="w-full  h-full">
+            <Table>
+                <TableCaption>A list of your recent invoices.</TableCaption>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead></TableHead>
+                        <TableHead>SKU</TableHead>
+                        <TableHead>Name</TableHead>
+                        <TableHead>Stock</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead>Price</TableHead>
+                        <TableHead>Compare At</TableHead>
+                        <TableHead>Brand</TableHead>
+                        <TableHead>Model</TableHead>
+                        <TableHead>Actions</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {products.map((item) => {
+                        return (
+                            <TableRow key={item.id}>
+                                <TableCell>
+                                    <img
+                                        src={item.media[0].url}
+                                        alt={item.name}
+                                        className="w-12 aspect-square rounded-full"
+                                    />
+                                    {/* <Image
+                    src={item.media[0].url}
+                    alt={item.name}
+                    width={48}
+                    height={48}
+                    className="rounded-full"
+                  /> */}
+                                </TableCell>
+                                <TableCell>{item.sku}</TableCell>
+                                <TableCell>{item.name}</TableCell>
+                                <TableCell>{item.stock}</TableCell>
+                                <TableCell>{item.status}</TableCell>
+                                <TableCell>{item.price}</TableCell>
+                                <TableCell>{item.compareAt}</TableCell>
+                                <TableCell>{item.brand}</TableCell>
+                                <TableCell>{item.model}</TableCell>
+                            </TableRow>
+                        );
+                    })}
+                </TableBody>
+            </Table>
+            <Pagination>
+                <PaginationContent>
+                    <PaginationItem>
+                        <PaginationPrevious href="#" />
+                    </PaginationItem>
+                    <PaginationItem>
+                        <PaginationLink href="/dashboard/products?pageSize=10&pageNumber=1">1</PaginationLink>
+                    </PaginationItem>
+                    <PaginationItem>
+                        <PaginationLink href="/dashboard/products?pageSize=10&pageNumber=2">
+                            2
+                        </PaginationLink>
+                    </PaginationItem>
+                    <PaginationItem>
+                        <PaginationLink href="/dashboard/products?pageSize=10&pageNumber=3">
+                            3
+                        </PaginationLink>
+                    </PaginationItem>
+                    <PaginationItem>
+                        <PaginationEllipsis />
+                    </PaginationItem>
+                    <PaginationItem>
+                        <PaginationNext href="#" />
+                    </PaginationItem>
+                </PaginationContent>
+            </Pagination>
+        </div>
+    );
+}
