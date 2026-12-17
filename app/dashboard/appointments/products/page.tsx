@@ -125,27 +125,19 @@ export default function ProductsPage() {
             <Pagination>
                 <PaginationContent>
                     <PaginationItem>
-                        <PaginationPrevious href="#" />
-                    </PaginationItem>
-                    <PaginationItem>
-                        <PaginationLink href="/dashboard/products?pageSize=10&pageNumber=1">1</PaginationLink>
-                    </PaginationItem>
-                    <PaginationItem>
-                        <PaginationLink href="/dashboard/products?pageSize=10&pageNumber=2">
-                            2
-                        </PaginationLink>
-                    </PaginationItem>
-                    <PaginationItem>
-                        <PaginationLink href="/dashboard/products?pageSize=10&pageNumber=3">
-                            3
-                        </PaginationLink>
-                    </PaginationItem>
-                    <PaginationItem>
-                        <PaginationEllipsis />
-                    </PaginationItem>
-                    <PaginationItem>
-                        <PaginationNext href="#" />
-                    </PaginationItem>
+                        <PaginationPrevious
+                            href={pageHref(Math.max(1, currentPage - 1))}
+                            aria-disabled={currentPage <= 1}
+                            tabIndex={currentPage <= 1 ? -1 : undefined}
+                            className={
+                                currentPage <= 1
+                                    ? "pointer-events-none opacity-50"
+                                    : undefined
+                            }
+                        />
+                        <PaginationItem>
+                            <PaginationNext href="#" />
+                        </PaginationItem>
                 </PaginationContent>
             </Pagination>
         </div>
