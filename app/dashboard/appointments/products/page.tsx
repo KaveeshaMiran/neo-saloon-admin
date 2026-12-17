@@ -66,54 +66,62 @@ export default function ProductsPage() {
     );
 
     return (
-        <div className="w-full  h-full">
-            <Table>
-                <TableCaption>A list of your recent invoices.</TableCaption>
-                <TableHeader>
-                    <TableRow>
-                        <TableHead></TableHead>
-                        <TableHead>SKU</TableHead>
-                        <TableHead>Name</TableHead>
-                        <TableHead>Stock</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead>Price</TableHead>
-                        <TableHead>Compare At</TableHead>
-                        <TableHead>Brand</TableHead>
-                        <TableHead>Model</TableHead>
-                        <TableHead>Actions</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {products.map((item) => {
-                        return (
-                            <TableRow key={item.id}>
-                                <TableCell>
-                                    <img
-                                        src={item.media[0].url}
-                                        alt={item.name}
-                                        className="w-12 aspect-square rounded-full"
-                                    />
-                                    {/* <Image
-                    src={item.media[0].url}
-                    alt={item.name}
-                    width={48}
-                    height={48}
-                    className="rounded-full"
-                  /> */}
-                                </TableCell>
-                                <TableCell>{item.sku}</TableCell>
-                                <TableCell>{item.name}</TableCell>
-                                <TableCell>{item.stock}</TableCell>
-                                <TableCell>{item.status}</TableCell>
-                                <TableCell>{item.price}</TableCell>
-                                <TableCell>{item.compareAt}</TableCell>
-                                <TableCell>{item.brand}</TableCell>
-                                <TableCell>{item.model}</TableCell>
-                            </TableRow>
-                        );
-                    })}
-                </TableBody>
-            </Table>
+        <div className="w-full h-full space-y-5">
+            <div className="w-full overflow-x-auto rounded-lg border bg-background">
+                <Table className="min-w-[1100px]">
+                    <TableCaption className="py-4 text-sm text-muted-foreground">
+                        A list of your recent invoices.
+                    </TableCaption>
+                    <TableHeader className="bg-muted/50">
+                        <TableRow className="hover:bg-muted/50">
+                            <TableHead className="w-20"></TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">SKU</TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Name</TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Stock</TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Status</TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Price</TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Compare At</TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Brand</TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Model</TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Actions</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {products.map((item) => {
+                            return (
+                                <TableRow
+                                    key={item.id}
+                                    className="transition-colors hover:bg-muted/40"
+                                >
+                                    <TableCell className="py-3">
+                                        <img
+                                            src={item.media[0].url}
+                                            alt={item.name}
+                                            className="aspect-square w-12 rounded-md border object-cover"
+                                        />
+                                        {/* <Image
+                   src={item.media[0].url}
+                   alt={item.name}
+                   width={48}
+                   height={48}
+                   className="rounded-full"
+                 /> */}
+                                    </TableCell>
+                                    <TableCell className="whitespace-nowrap font-mono text-sm">{item.sku}</TableCell>
+                                    <TableCell className="font-medium">{item.name}</TableCell>
+                                    <TableCell>{item.stock}</TableCell>
+                                    <TableCell>{item.status}</TableCell>
+                                    <TableCell>{item.price}</TableCell>
+                                    <TableCell>{item.compareAt}</TableCell>
+                                    <TableCell>{item.brand}</TableCell>
+                                    <TableCell>{item.model}</TableCell>
+                                    <TableCell></TableCell>
+                                </TableRow>
+                            );
+                        })}
+                    </TableBody>
+                </Table>
+            </div>
             <Pagination>
                 <PaginationContent>
                     <PaginationItem>
