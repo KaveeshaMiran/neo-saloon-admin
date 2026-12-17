@@ -17,26 +17,26 @@ import {
     PaginationLink,
     PaginationNext,
     PaginationPrevious,
-} from "@/components/ui/pagination"
-import Image from "next/image";
+} from "@/components/ui/pagination";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
 import { useSearchParams } from "next/navigation";
-const sampleVideo = "https://developer.mozilla.org/shared-assets/videos/flower.mp4";
+"https://developer.mozilla.org/shared-assets/videos/flower.mp4";
 
 export default function ProductsPage() {
-    const [products, setProducts] = useState([])
+    const [products, setProducts] = useState([]);
     const parameters = useSearchParams();
-    const [pagination, setPagination] = useState(
-        {
-            pageNumber: parameters.get("pageNumber") || 1,
-            pageSize: parameters.get("pageSize") || 10,
-            totalCount: 0,
-            totalPages: 0
-        }
-    )
-    console.log(parameters.get("pageSize"))
-    console.log(parameters.get("pageNumber"))
+    const currentPage = Number(parameters.get("pageNumber") || 1);
+    const pageSize = Number(parameters.get("pageSize") || 10);
+
+    const [pagination, setPagination] = useState({
+        pageNumber: currentPage,
+        pageSize,
+        totalCount: 0,
+        totalPages: 0,
+    });
+    console.log(parameters.get("pageSize"));
+    console.log(parameters.get("pageNumber"));
 
     useEffect(() => {
         api
