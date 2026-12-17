@@ -42,15 +42,28 @@ export default function ProductsPage() {
         api
             .get("/api/products", {
                 params: {
-                    pageNumber: parameters.get("pageNumber") || 1,
-                    pageSize: parameters.get("pageSize") || 10,
+                    pageNumber: currentPage,
+                    pageSize,
                 },
             })
             .then((res) => {
                 setProducts(res.data.products);
-                console.log(res.data.pagination);
+                setPagination(res.data.pagination);
             });
-    }, []);
+    }, [currentPage, pageSize]);
+
+    const pageHref = (pageNumber: number) =>
+        `/dashboard/products?pageSize=${pageSize}&pageNumber=${pageNumber}`;
+
+    const visiblePages = Array.from(
+        { length: pagination.totalPages },
+        (_, index) => index + 1,
+    ).filter(
+        (page) =>
+            page === 1 ||
+            page === pagination.totalPages ||
+            Math.abs(page - currentPage) <= 1,
+    );
 
     return (
         <div className="w-full  h-full">
