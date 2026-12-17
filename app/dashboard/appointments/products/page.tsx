@@ -134,10 +134,29 @@ export default function ProductsPage() {
                                     ? "pointer-events-none opacity-50"
                                     : undefined
                             }
-                        />
-                        <PaginationItem>
-                            <PaginationNext href="#" />
-                        </PaginationItem>
+                        /></PaginationItem>
+
+                    {visiblePages.map((page, index) => (
+                        <>
+                            {index > 0 && page - visiblePages[index - 1] > 1 && (
+                                <PaginationItem key={`ellipsis-${page}`}>
+                                    <PaginationEllipsis />
+                                </PaginationItem>
+                            )}
+                            <PaginationItem key={page}>
+                                <PaginationLink
+                                    href={pageHref(page)}
+                                    isActive={page === currentPage}
+                                    aria-current={page === currentPage ? "page" : undefined}
+                                >
+                                    {page}
+                                </PaginationLink>
+                            </PaginationItem>
+                        </>
+                    ))}
+                    <PaginationItem>
+                        <PaginationNext href="#" />
+                    </PaginationItem>
                 </PaginationContent>
             </Pagination>
         </div>
