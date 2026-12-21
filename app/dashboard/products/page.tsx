@@ -176,7 +176,9 @@ export default function ProductsPage() {
                    className="rounded-full"
                  /> */}
                                     </TableCell>
-                                    <TableCell className="whitespace-nowrap font-mono text-sm">{item.sku}</TableCell>
+                                    <TableCell className="whitespace-nowrap font-mono text-sm">
+                                        {item.sku}
+                                    </TableCell>
                                     <TableCell className="font-medium">{item.name}</TableCell>
                                     <TableCell>{item.stock}</TableCell>
                                     <TableCell>{item.status}</TableCell>
@@ -199,56 +201,52 @@ export default function ProductsPage() {
                             aria-disabled={currentPage <= 1}
                             tabIndex={currentPage <= 1 ? -1 : undefined}
                             className={
-                                currentPage <= 1
-                                    ? "pointer-events-none opacity-50"
-                                    : undefined
+                                currentPage <= 1 ? "pointer-events-none opacity-50" : undefined
                             }
                         /></PaginationItem>
 
                     {visiblePages.map((page, index) => (
-                        <>
-                            {index > 0 && page - visiblePages[index - 1] > 1 && (
-                                <PaginationItem key={`ellipsis-${page}`}>
-                                    <PaginationEllipsis />
-                                </PaginationItem>
-                            )}
-                            <PaginationItem key={page}>
-                                <PaginationLink
-                                    href={pageHref(page)}
-                                    isActive={page === currentPage}
-                                    aria-current={page === currentPage ? "page" : undefined}
-                                >
-                                    {page}
-                                </PaginationLink>
+                        <div key={page}></div>
+                            { index > 0 && page - visiblePages[index - 1] > 1 && (
+                            <PaginationItem key={`ellipsis-${page}`}>
+                                <PaginationEllipsis />
                             </PaginationItem>
-                        </>
-                    ))}
-                    <PaginationItem>
-                        <PaginationNext
-                            href={pageHref(
-                                Math.min(pagination.totalPages, currentPage + 1),
-                            )}
-                            aria-disabled={
-                                pagination.totalPages === 0 ||
-                                currentPage >= pagination.totalPages
-                            }
-                            tabIndex={
-                                pagination.totalPages === 0 ||
-                                    currentPage >= pagination.totalPages
-                                    ? -1
-                                    : undefined
-                            }
-                            className={
-                                pagination.totalPages === 0 ||
-                                    currentPage >= pagination.totalPages
-                                    ? "pointer-events-none opacity-50"
-                                    : undefined
-                            }
-                        />
+                        )}
+                    <PaginationItem key={page}>
+                        <PaginationLink
+                            href={pageHref(page)}
+                            isActive={page === currentPage}
+                            aria-current={page === currentPage ? "page" : undefined}
+                        >
+                            {page}
+                        </PaginationLink>
                     </PaginationItem>
-                </PaginationContent>
-            </Pagination>
-        </div>
+                </div>
+                    ))}
+                <PaginationItem>
+                    <PaginationNext
+                        href={pageHref(Math.min(pagination.totalPages, currentPage + 1))}
+                        aria-disabled={
+                            pagination.totalPages === 0 ||
+                            currentPage >= pagination.totalPages
+                        }
+                        tabIndex={
+                            pagination.totalPages === 0 ||
+                                currentPage >= pagination.totalPages
+                                ? -1
+                                : undefined
+                        }
+                        className={
+                            pagination.totalPages === 0 ||
+                                currentPage >= pagination.totalPages
+                                ? "pointer-events-none opacity-50"
+                                : undefined
+                        }
+                    />
+                </PaginationItem>
+            </PaginationContent>
+        </Pagination>
+        </div >
     );
 
 }
