@@ -18,7 +18,7 @@ import {
     PaginationNext,
     PaginationPrevious,
 } from "@/components/ui/pagination";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import api from "@/lib/api";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -206,22 +206,22 @@ export default function ProductsPage() {
                         /></PaginationItem>
 
                     {visiblePages.map((page, index) => (
-                        <div key={page}></div>
-                            { index > 0 && page - visiblePages[index - 1] > 1 && (
-                            <PaginationItem key={`ellipsis-${page}`}>
-                                <PaginationEllipsis />
+                        <Fragment key={page}>
+                            {index > 0 && page - visiblePages[index - 1] > 1 && (
+                                <PaginationItem>
+                                    <PaginationEllipsis />
+                                </PaginationItem>
+                            )}
+                            <PaginationItem>
+                                <PaginationLink
+                                    href={pageHref(page)}
+                                    isActive={page === currentPage}
+                                    aria-current={page === currentPage ? "page" : undefined}
+                                >
+                                    {page}
+                                </PaginationLink>
                             </PaginationItem>
-                        )}
-                    <PaginationItem key={page}>
-                        <PaginationLink
-                            href={pageHref(page)}
-                            isActive={page === currentPage}
-                            aria-current={page === currentPage ? "page" : undefined}
-                        >
-                            {page}
-                        </PaginationLink>
-                    </PaginationItem>
-                </div>
+                        </Fragment>
                     ))}
                 <PaginationItem>
                     <PaginationNext
