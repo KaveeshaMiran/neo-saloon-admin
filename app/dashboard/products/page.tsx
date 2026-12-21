@@ -21,7 +21,10 @@ import {
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
 import { useSearchParams } from "next/navigation";
-"https://developer.mozilla.org/shared-assets/videos/flower.mp4";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+
+("https://developer.mozilla.org/shared-assets/videos/flower.mp4");
 
 export default function ProductsPage() {
     const [products, setProducts] = useState([]);
