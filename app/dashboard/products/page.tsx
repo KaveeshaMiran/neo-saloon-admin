@@ -69,9 +69,57 @@ export default function ProductsPage() {
     );
 
     return (
-        <div className="w-full h-full space-y-5">
-            <div className="w-full overflow-x-auto rounded-lg border bg-background">
-                <Table className="min-w-[1100px]">
+        <div className="flex min-h-full w-full flex-col gap-5 overflow-x-hidden p-2 sm:p-4">
+            <div className="w-full rounded-xl border bg-background p-4 sm:p-6">
+                <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                    {/* Left: Page heading and description */}
+                    <div className="space-y-1">
+                        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                            Products
+                        </h1>
+
+                        <p className="text-sm text-muted-foreground">
+                            Manage your products, inventory, pricing and product details.
+                        </p>
+                    </div>
+
+                    {/* Right: Product stats and action */}
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                        {/* Total products */}
+                        <div className="rounded-lg border bg-muted/30 px-4 py-2">
+                            <p className="text-xs font-medium text-muted-foreground">
+                                Total Products
+                            </p>
+                            <p className="text-xl font-bold">{pagination.totalCount}</p>
+                        </div>
+
+                        {/* Current page */}
+                        <div className="rounded-lg border bg-muted/30 px-4 py-2">
+                            <p className="text-xs font-medium text-muted-foreground">
+                                Current Page
+                            </p>
+                            <p className="text-xl font-bold">
+                                {pagination.totalPages === 0
+                                    ? "0 / 0"
+                                    : `${currentPage} / ${pagination.totalPages}`}
+                            </p>
+                        </div>
+
+                        {/* Add product button */}
+                        <Link
+                            href="/dashboard/products/add-product"
+                            className="w-full sm:w-auto"
+                        >
+                            <Button className="w-full gap-2">
+                                <span className="text-lg">+</span>
+                                Add Product
+                            </Button>
+                        </Link>
+                    </div>
+                </div>
+            </div>
+            <div className="w-full max-w-full overflow-x-auto rounded-lg border bg-background">
+                <Table className="min-w-[1000px]">
                     <TableCaption className="py-4 text-sm text-muted-foreground">
                         A list of your recent invoices.
                     </TableCaption>
