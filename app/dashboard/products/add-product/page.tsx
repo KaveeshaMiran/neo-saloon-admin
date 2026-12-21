@@ -75,3 +75,55 @@ export default function AddProductPage() {
 
 
     }
+
+    return (
+        <div className="flex min-h-full w-full flex-col gap-5 pb-8">
+
+            {/* Page Header */}
+            <div className="sticky top-14 z-10 w-full rounded-xl border bg-background/95 p-4 shadow-sm backdrop-blur sm:p-6">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
+                    <div className="space-y-1">
+                        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                            Add Product
+                        </h1>
+
+                        <p className="text-sm text-muted-foreground">
+                            Add a new beauty product to your store.
+                        </p>
+                    </div>
+
+                    <div className="flex w-full gap-2 sm:w-auto">
+
+                        <Link
+                            href="/dashboard/products"
+                            className="flex-1 sm:flex-none"
+                        >
+                            <Button
+                                variant="outline"
+                                className="w-full"
+                            >
+                                Cancel
+                            </Button>
+                        </Link>
+
+                        <Button
+                            type="submit"
+                            className="flex-1 sm:flex-none"
+                            onClick={addProduct}
+                            disabled={isLoading}
+                        >
+                            {
+                                isLoading && <Spinner />
+                            }
+                            {
+                                isLoading ? "Saving Product" : "Save Product"
+                            }
+
+
+                            {/* <Spinner /> Saving Product */}
+                        </Button>
+
+                    </div>
+                </div>
+            </div>
