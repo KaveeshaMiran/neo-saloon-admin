@@ -121,20 +121,38 @@ export default function ProductsPage() {
             <div className="w-full max-w-full overflow-x-auto rounded-lg border bg-background">
                 <Table className="min-w-[1000px]">
                     <TableCaption className="py-4 text-sm text-muted-foreground">
-                        A list of your recent invoices.
+                        A list of your products.
                     </TableCaption>
                     <TableHeader className="bg-muted/50">
                         <TableRow className="hover:bg-muted/50">
                             <TableHead className="w-20"></TableHead>
-                            <TableHead className="text-xs font-semibold uppercase tracking-wide">SKU</TableHead>
-                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Name</TableHead>
-                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Stock</TableHead>
-                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Status</TableHead>
-                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Price</TableHead>
-                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Compare At</TableHead>
-                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Brand</TableHead>
-                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Model</TableHead>
-                            <TableHead className="text-xs font-semibold uppercase tracking-wide">Actions</TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">
+                                SKU
+                            </TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">
+                                Name
+                            </TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">
+                                Stock
+                            </TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">
+                                Status
+                            </TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">
+                                Price
+                            </TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">
+                                Compare At
+                            </TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">
+                                Brand
+                            </TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">
+                                Model
+                            </TableHead>
+                            <TableHead className="text-xs font-semibold uppercase tracking-wide">
+                                Actions
+                            </TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
