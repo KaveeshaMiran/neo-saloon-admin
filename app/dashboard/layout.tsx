@@ -6,10 +6,11 @@ import {
     SidebarProvider,
     SidebarTrigger,
 } from "@/components/ui/sidebar";
+import { ModeToggle } from "@/components/ui/mode-toggle";
 
 type DashboardLayoutProps = {
     children: ReactNode;
-};
+}
 
 export default function DashboardLayout({
     children,
@@ -35,8 +36,10 @@ export default function DashboardLayout({
                     />
 
                     <span className="text-sm font-medium">
-                        Leo Saloon
+                        Neo Saloon
                     </span>
+
+                    <ModeToggle />
 
                     <span className="ml-auto hidden text-xs text-muted-foreground sm:block">
                         Administration
