@@ -18,7 +18,7 @@ import {
     PaginationNext,
     PaginationPrevious,
 } from "@/components/ui/pagination";
-import { Fragment, useEffect, useState } from "react";
+import { Suspense, Fragment, useEffect, useState } from "react";
 import api from "@/lib/api";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -223,29 +223,29 @@ export default function ProductsPage() {
                             </PaginationItem>
                         </Fragment>
                     ))}
-                <PaginationItem>
-                    <PaginationNext
-                        href={pageHref(Math.min(pagination.totalPages, currentPage + 1))}
-                        aria-disabled={
-                            pagination.totalPages === 0 ||
-                            currentPage >= pagination.totalPages
-                        }
-                        tabIndex={
-                            pagination.totalPages === 0 ||
+                    <PaginationItem>
+                        <PaginationNext
+                            href={pageHref(Math.min(pagination.totalPages, currentPage + 1))}
+                            aria-disabled={
+                                pagination.totalPages === 0 ||
                                 currentPage >= pagination.totalPages
-                                ? -1
-                                : undefined
-                        }
-                        className={
-                            pagination.totalPages === 0 ||
-                                currentPage >= pagination.totalPages
-                                ? "pointer-events-none opacity-50"
-                                : undefined
-                        }
-                    />
-                </PaginationItem>
-            </PaginationContent>
-        </Pagination>
+                            }
+                            tabIndex={
+                                pagination.totalPages === 0 ||
+                                    currentPage >= pagination.totalPages
+                                    ? -1
+                                    : undefined
+                            }
+                            className={
+                                pagination.totalPages === 0 ||
+                                    currentPage >= pagination.totalPages
+                                    ? "pointer-events-none opacity-50"
+                                    : undefined
+                            }
+                        />
+                    </PaginationItem>
+                </PaginationContent>
+            </Pagination>
         </div >
     );
 
