@@ -262,3 +262,11 @@ function ProductsPage() {
     );
 
 }
+
+export default function ProductsPageWrapper() {
+    return (
+        <Suspense fallback={<h1>Loading...</h1>}>
+            <ProductsPage />
+        </Suspense>
+    )
+}
